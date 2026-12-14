@@ -1,5 +1,7 @@
+
 import os
 import random
+import sys
 import pyttsx3
 
 from PIL import Image
@@ -13,7 +15,8 @@ from langchain_core.documents import Document
 
 from langchain_community.document_loaders import (
     PyPDFLoader,
-    Docx2txtLoader
+    Docx2txtLoader,
+    TextLoader
 )
 
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -91,9 +94,7 @@ messages = {
 
 def speak(category):
 
-    message = random.choice(
-        messages[category]
-    )
+    message = random.choice(messages[category])
 
     print(
         Fore.CYAN +
@@ -116,21 +117,39 @@ def speak(category):
 
 
 # ============================================================
+# ERROR FUNCTION
+# ============================================================
+
+def stop_program(message):
+
+    print(Fore.RED + message)
+
+    try:
+        engine.say(message)
+        engine.runAndWait()
+
+    except Exception:
+        pass
+
+    input(
+        Fore.YELLOW +
+        "\nPress ENTER to close..."
+    )
+
+    sys.exit(1)
+
+
+# ============================================================
 # HEADER
 # ============================================================
 
-print(
-    Fore.BLUE +
-    Style.BRIGHT
-)
+print(Fore.BLUE + Style.BRIGHT)
 
 print("================================================")
 print("        🤖 JARVIS MULTIMODAL RAG INGESTION")
 print("================================================")
 
-print(
-    Style.RESET_ALL
-)
+print(Style.RESET_ALL)
 
 speak("start")
 
@@ -141,7 +160,7 @@ speak("start")
 
 print(
     Fore.YELLOW +
-    "\n📂 Enter PDF / DOCX / IMAGE / AUDIO path:"
+    "\n📂 Enter PDF / DOCX / TXT / IMAGE / AUDIO path:"
 )
 
 FILE_PATH = input(
@@ -163,34 +182,14 @@ FILE_PATH = FILE_PATH.strip('"').strip("'")
 
 if not os.path.isfile(FILE_PATH):
 
-    print(
-        Fore.RED +
-        "\n❌ File not found!"
-    )
-
-    try:
-
-        engine.say("File not found.")
-        engine.runAndWait()
-
-    except:
-        pass
-
-    input(
-        Fore.YELLOW +
-        "\nPress ENTER to close..."
-    )
-
-    exit()
+    stop_program("\n❌ File not found!")
 
 
 # ============================================================
 # GET EXTENSION
 # ============================================================
 
-extension = os.path.splitext(
-    FILE_PATH
-)[1].lower()
+extension = os.path.splitext(FILE_PATH)[1].lower()
 
 
 # ============================================================
@@ -206,60 +205,24 @@ documents = []
 
 if extension == ".pdf":
 
-    print(
-        Fore.GREEN +
-        "\n✔ PDF selected:"
-    )
+    print(Fore.GREEN + "\n✔ PDF selected:")
+    print(Fore.WHITE + FILE_PATH)
 
-    print(
-        Fore.WHITE +
-        FILE_PATH
-    )
-
-    print(
-        Fore.MAGENTA +
-        "\n📖 Loading PDF..."
-    )
+    print(Fore.MAGENTA + "\n📖 Loading PDF...")
 
     speak("loading")
 
     try:
 
-        loader = PyPDFLoader(
-            FILE_PATH
-        )
+        loader = PyPDFLoader(FILE_PATH)
 
         documents = loader.load()
 
     except Exception as e:
 
-        print(
-            Fore.RED +
-            "\n❌ PDF loading error!"
+        stop_program(
+            f"\n❌ PDF loading error!\n{e}"
         )
-
-        print(
-            Fore.RED +
-            str(e)
-        )
-
-        try:
-
-            engine.say(
-                "There was an error loading the PDF."
-            )
-
-            engine.runAndWait()
-
-        except:
-            pass
-
-        input(
-            Fore.YELLOW +
-            "\nPress ENTER to close..."
-        )
-
-        exit()
 
 
 # ============================================================
@@ -268,60 +231,70 @@ if extension == ".pdf":
 
 elif extension == ".docx":
 
-    print(
-        Fore.GREEN +
-        "\n✔ DOCX selected:"
-    )
+    print(Fore.GREEN + "\n✔ DOCX selected:")
+    print(Fore.WHITE + FILE_PATH)
 
-    print(
-        Fore.WHITE +
-        FILE_PATH
-    )
-
-    print(
-        Fore.MAGENTA +
-        "\n📖 Loading DOCX..."
-    )
+    print(Fore.MAGENTA + "\n📖 Loading DOCX...")
 
     speak("loading")
 
     try:
 
-        loader = Docx2txtLoader(
-            FILE_PATH
-        )
+        loader = Docx2txtLoader(FILE_PATH)
 
         documents = loader.load()
 
     except Exception as e:
 
-        print(
-            Fore.RED +
-            "\n❌ DOCX loading error!"
+        stop_program(
+            f"\n❌ DOCX loading error!\n{e}"
         )
 
-        print(
-            Fore.RED +
-            str(e)
+
+# ============================================================
+# TXT
+# ============================================================
+
+elif extension == ".txt":
+
+    print(Fore.GREEN + "\n✔ TXT selected:")
+    print(Fore.WHITE + FILE_PATH)
+
+    print(Fore.MAGENTA + "\n📖 Loading TXT...")
+
+    speak("loading")
+
+    try:
+
+        loader = TextLoader(
+            FILE_PATH,
+            encoding="utf-8"
         )
+
+        documents = loader.load()
+
+    except UnicodeDecodeError:
 
         try:
 
-            engine.say(
-                "There was an error loading the DOCX file."
+            loader = TextLoader(
+                FILE_PATH,
+                encoding="latin-1"
             )
 
-            engine.runAndWait()
+            documents = loader.load()
 
-        except:
-            pass
+        except Exception as e:
 
-        input(
-            Fore.YELLOW +
-            "\nPress ENTER to close..."
+            stop_program(
+                f"\n❌ TXT encoding error!\n{e}"
+            )
+
+    except Exception as e:
+
+        stop_program(
+            f"\n❌ TXT loading error!\n{e}"
         )
-
-        exit()
 
 
 # ============================================================
@@ -329,43 +302,27 @@ elif extension == ".docx":
 # ============================================================
 
 elif extension in [
-
     ".png",
     ".jpg",
     ".jpeg",
     ".webp",
     ".bmp",
     ".tiff"
-
 ]:
 
-    print(
-        Fore.GREEN +
-        "\n✔ IMAGE selected:"
-    )
+    print(Fore.GREEN + "\n✔ IMAGE selected:")
+    print(Fore.WHITE + FILE_PATH)
 
-    print(
-        Fore.WHITE +
-        FILE_PATH
-    )
-
-    print(
-        Fore.MAGENTA +
-        "\n🖼 Running OCR..."
-    )
+    print(Fore.MAGENTA + "\n🖼 Running OCR...")
 
     speak("ocr")
 
     try:
 
-        image = Image.open(
-            FILE_PATH
-        )
+        image = Image.open(FILE_PATH)
 
         # Convert image to RGB
-        image = image.convert(
-            "RGB"
-        )
+        image = image.convert("RGB")
 
         # OCR
         extracted_text = pytesseract.image_to_string(
@@ -399,9 +356,7 @@ elif extension in [
                 "\nExtracted text preview:"
             )
 
-            print(
-                extracted_text[:500]
-            )
+            print(extracted_text[:500])
 
         documents.append(
 
@@ -425,33 +380,9 @@ elif extension in [
 
     except Exception as e:
 
-        print(
-            Fore.RED +
-            "\n❌ Image/OCR error!"
+        stop_program(
+            f"\n❌ Image/OCR error!\n{e}"
         )
-
-        print(
-            Fore.RED +
-            str(e)
-        )
-
-        try:
-
-            engine.say(
-                "There was an error processing the image."
-            )
-
-            engine.runAndWait()
-
-        except:
-            pass
-
-        input(
-            Fore.YELLOW +
-            "\nPress ENTER to close..."
-        )
-
-        exit()
 
 
 # ============================================================
@@ -459,40 +390,24 @@ elif extension in [
 # ============================================================
 
 elif extension in [
-
     ".mp3",
     ".wav",
     ".m4a",
     ".flac",
     ".ogg"
-
 ]:
 
-    print(
-        Fore.GREEN +
-        "\n✔ AUDIO selected:"
-    )
+    print(Fore.GREEN + "\n✔ AUDIO selected:")
+    print(Fore.WHITE + FILE_PATH)
 
-    print(
-        Fore.WHITE +
-        FILE_PATH
-    )
-
-    print(
-        Fore.MAGENTA +
-        "\n🎙 Loading Whisper model..."
-    )
+    print(Fore.MAGENTA + "\n🎙 Loading Whisper model...")
 
     try:
 
         whisper_model = WhisperModel(
-
             "base",
-
             device="cpu",
-
             compute_type="int8"
-
         )
 
         print(
@@ -502,57 +417,34 @@ elif extension in [
 
     except Exception as e:
 
-        print(
-            Fore.RED +
-            "\n❌ Whisper model error!"
+        stop_program(
+            f"\n❌ Whisper model error!\n{e}"
         )
 
-        print(
-            Fore.RED +
-            str(e)
-        )
-
-        input(
-            Fore.YELLOW +
-            "\nPress ENTER to close..."
-        )
-
-        exit()
-
-
-    print(
-        Fore.MAGENTA +
-        "\n🎙 Transcribing audio..."
-    )
+    print(Fore.MAGENTA + "\n🎙 Transcribing audio...")
 
     speak("audio")
 
     try:
 
         segments, info = whisper_model.transcribe(
-
             FILE_PATH,
-
             beam_size=5
-
         )
 
         transcript_parts = []
 
         for segment in segments:
 
-            text = segment.text.strip()
+            segment_text = segment.text.strip()
 
-            if text:
+            if segment_text:
 
-                transcript_parts.append(
-                    text
-                )
+                transcript_parts.append(segment_text)
 
         transcript = " ".join(
             transcript_parts
         ).strip()
-
 
         if not transcript:
 
@@ -583,10 +475,7 @@ elif extension in [
                 "\nTranscript preview:"
             )
 
-            print(
-                transcript[:500]
-            )
-
+            print(transcript[:500])
 
         documents.append(
 
@@ -612,33 +501,9 @@ elif extension in [
 
     except Exception as e:
 
-        print(
-            Fore.RED +
-            "\n❌ Audio/Whisper error!"
+        stop_program(
+            f"\n❌ Audio/Whisper error!\n{e}"
         )
-
-        print(
-            Fore.RED +
-            str(e)
-        )
-
-        try:
-
-            engine.say(
-                "There was an error processing the audio."
-            )
-
-            engine.runAndWait()
-
-        except:
-            pass
-
-        input(
-            Fore.YELLOW +
-            "\nPress ENTER to close..."
-        )
-
-        exit()
 
 
 # ============================================================
@@ -657,15 +522,9 @@ else:
         "\nSupported formats:"
     )
 
-    print(
-        Fore.WHITE +
-        "PDF   → .pdf"
-    )
-
-    print(
-        Fore.WHITE +
-        "DOCX  → .docx"
-    )
+    print(Fore.WHITE + "PDF   → .pdf")
+    print(Fore.WHITE + "DOCX  → .docx")
+    print(Fore.WHITE + "TXT   → .txt")
 
     print(
         Fore.WHITE +
@@ -677,23 +536,7 @@ else:
         "AUDIO → .mp3 .wav .m4a .flac .ogg"
     )
 
-    try:
-
-        engine.say(
-            "Unsupported file format."
-        )
-
-        engine.runAndWait()
-
-    except:
-        pass
-
-    input(
-        Fore.YELLOW +
-        "\nPress ENTER to close..."
-    )
-
-    exit()
+    stop_program("Unsupported file format.")
 
 
 # ============================================================
@@ -702,17 +545,9 @@ else:
 
 if not documents:
 
-    print(
-        Fore.RED +
+    stop_program(
         "\n❌ No document data extracted!"
     )
-
-    input(
-        Fore.YELLOW +
-        "\nPress ENTER to close..."
-    )
-
-    exit()
 
 
 # ============================================================
@@ -747,10 +582,13 @@ text_splitter = RecursiveCharacterTextSplitter(
 
 )
 
-chunks = text_splitter.split_documents(
-    documents
-)
+chunks = text_splitter.split_documents(documents)
 
+if not chunks:
+
+    stop_program(
+        "\n❌ No text chunks created!"
+    )
 
 print(
     Fore.GREEN +
@@ -780,33 +618,9 @@ try:
 
 except Exception as e:
 
-    print(
-        Fore.RED +
-        "\n❌ Embedding error!"
+    stop_program(
+        f"\n❌ Embedding error!\n{e}"
     )
-
-    print(
-        Fore.RED +
-        str(e)
-    )
-
-    try:
-
-        engine.say(
-            "There was an error creating embeddings."
-        )
-
-        engine.runAndWait()
-
-    except:
-        pass
-
-    input(
-        Fore.YELLOW +
-        "\nPress ENTER to close..."
-    )
-
-    exit()
 
 
 # ============================================================
@@ -832,33 +646,9 @@ try:
 
 except Exception as e:
 
-    print(
-        Fore.RED +
-        "\n❌ FAISS error!"
+    stop_program(
+        f"\n❌ FAISS error!\n{e}"
     )
-
-    print(
-        Fore.RED +
-        str(e)
-    )
-
-    try:
-
-        engine.say(
-            "There was an error creating the vector database."
-        )
-
-        engine.runAndWait()
-
-    except:
-        pass
-
-    input(
-        Fore.YELLOW +
-        "\nPress ENTER to close..."
-    )
-
-    exit()
 
 
 # ============================================================
@@ -868,39 +658,21 @@ except Exception as e:
 VECTORSTORE_FOLDER = "vectorstore"
 
 os.makedirs(
-
     VECTORSTORE_FOLDER,
-
     exist_ok=True
-
 )
 
 try:
 
     vectorstore.save_local(
-
         VECTORSTORE_FOLDER
-
     )
 
 except Exception as e:
 
-    print(
-        Fore.RED +
-        "\n❌ Error saving FAISS database!"
+    stop_program(
+        f"\n❌ Error saving FAISS database!\n{e}"
     )
-
-    print(
-        Fore.RED +
-        str(e)
-    )
-
-    input(
-        Fore.YELLOW +
-        "\nPress ENTER to close..."
-    )
-
-    exit()
 
 
 # ============================================================
