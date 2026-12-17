@@ -1,85 +1,96 @@
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:080B18,50:123B58,100:00D9FF&height=180&section=header&text=TUSHAR%20SRIVASTAVA&fontSize=38&fontColor=FFFFFF&animation=fadeIn&fontAlignY=38&desc=AI%20%7C%20GENERATIVE%20AI%20%7C%20RAG&descAlignY=60&descSize=17" width="100%" />
+# Tushar Srivastava
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=20&duration=3000&pause=1000&color=00D9FF&center=true&vCenter=true&width=600&lines=CSE+(AI+%26+ML)+Student;Exploring+Artificial+Intelligence;Learning+Generative+AI+%26+RAG;Building+Intelligent+Applications" />
+### Computer Science Engineering Student | AI & Machine Learning Enthusiast
 
-<br/>
+**Building AI-powered applications through multilingual storytelling and Retrieval-Augmented Generation.**
 
-<a href="https://frabjous-puppy-990ad9.netlify.app/">
-<img src="https://img.shields.io/badge/VISIT%20MY%20PORTFOLIO-00D9FF?style=for-the-badge&logo=googlechrome&logoColor=black" />
-</a>
-
-</div>
-
----
-
-## 👨‍💻 ABOUT ME
-
-Hello! I'm **Tushar Srivastava**, a Computer Science Engineering student specializing in Artificial Intelligence and Machine Learning.
-
-- 🧠 Interested in Artificial Intelligence and Generative AI.
-- 🤖 Exploring Large Language Models (LLMs).
-- 🔍 Learning Retrieval-Augmented Generation (RAG).
-- 🐍 Working with Python and AI technologies.
-- 🚀 Passionate about building intelligent applications.
-
----
-
-## 🧠 AREAS OF INTEREST
-
-<div align="center">
-
-<img src="https://img.shields.io/badge/Artificial%20Intelligence-0B1D30?style=for-the-badge&logo=openai&logoColor=00D9FF"/>
-<img src="https://img.shields.io/badge/Generative%20AI-0B1D30?style=for-the-badge&logo=google&logoColor=00D9FF"/>
-<img src="https://img.shields.io/badge/RAG-0B1D30?style=for-the-badge&logo=databricks&logoColor=00D9FF"/>
-<img src="https://img.shields.io/badge/LLMs-0B1D30?style=for-the-badge&logo=googlegemini&logoColor=00D9FF"/>
-<img src="https://img.shields.io/badge/NLP-0B1D30?style=for-the-badge&logo=probot&logoColor=00D9FF"/>
+[![Portfolio](https://img.shields.io/badge/Portfolio-Visit-00B8D9?style=for-the-badge&logo=googlechrome&logoColor=white)](https://frabjous-puppy-990ad9.netlify.app/)
+[![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?style=for-the-badge&logo=github)](https://github.com/T-U-S-H-A-R)
 
 </div>
 
 ---
 
-## ⚙️ TECHNOLOGIES
+## About Me
+
+I am a Computer Science Engineering student specializing in Artificial Intelligence and Machine Learning, interested in building practical AI-driven applications.
+
+- Exploring Artificial Intelligence and Generative AI.
+- Developing multilingual AI storytelling applications.
+- Working with Retrieval-Augmented Generation (RAG).
+- Interested in Large Language Models and intelligent information retrieval.
+- Continuously learning and experimenting with emerging technologies.
+
+## Areas of Interest
+
+- Artificial Intelligence & Machine Learning
+- Generative AI
+- Multilingual AI Applications
+- AI Storytelling
+- Retrieval-Augmented Generation (RAG)
+- Large Language Models (LLMs)
+- Natural Language Processing (NLP)
+
+## Featured Projects
+
+### 1. Multilingual AI Storytelling
+
+An AI-powered storytelling project focused on generating stories across seven languages:
+
+- Chinese
+- Korean
+- Italian
+- German
+- Russian
+- Japanese
+- Hindi
+
+### 2. Multilingual LLM RAG Platform
+
+Exploring Retrieval-Augmented Generation to retrieve relevant information from documents and generate context-aware responses using Large Language Models.
+
+## Technical Skills
+
+**Programming Languages**
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
+![Java](https://img.shields.io/badge/Java-ED8B00?style=flat&logo=openjdk&logoColor=white)
+
+**AI & Machine Learning**
+
+![Generative AI](https://img.shields.io/badge/Generative_AI-8A2BE2?style=flat)
+![LLM](https://img.shields.io/badge/LLM-4169E1?style=flat)
+![RAG](https://img.shields.io/badge/RAG-008080?style=flat)
+![NLP](https://img.shields.io/badge/NLP-FF8C00?style=flat)
+
+**Tools & Platforms**
+
+![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white)
+![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=flat&logo=visualstudiocode&logoColor=white)
+
+## GitHub Statistics
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=python,java,git,github,vscode&theme=dark" />
+![GitHub Stats](https://github-readme-stats.vercel.app/api?username=T-U-S-H-A-R&show_icons=true&theme=tokyonight&hide_border=true)
+
+![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=T-U-S-H-A-R&layout=compact&theme=tokyonight&hide_border=true)
+
+![GitHub Streak](https://streak-stats.demolab.com?user=T-U-S-H-A-R&theme=tokyonight&hide_border=true)
 
 </div>
 
-**AI & RAG Concepts**
-
-`Generative AI` `LLMs` `RAG` `Embeddings` `Prompt Engineering`
-
----
-
-## 📊 GITHUB STATISTICS
+## Connect With Me
 
 <div align="center">
 
-<img src="https://github-readme-stats.vercel.app/api?username=T-U-S-H-A-R&show_icons=true&theme=tokyonight&hide_border=true&title_color=00D9FF&icon_color=00D9FF" height="165"/>
+[![GitHub](https://img.shields.io/badge/GitHub-T--U--S--H--A--R-181717?style=for-the-badge&logo=github)](https://github.com/T-U-S-H-A-R)
 
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=T-U-S-H-A-R&layout=compact&theme=tokyonight&hide_border=true&title_color=00D9FF" height="165"/>
-
-<img src="https://streak-stats.demolab.com?user=T-U-S-H-A-R&theme=tokyonight&hide_border=true&ring=00D9FF&fire=00D9FF" width="70%"/>
-
-</div>
-
----
-
-## 🌐 CONNECT WITH ME
-
-<div align="center">
-
-<a href="https://frabjous-puppy-990ad9.netlify.app/">
-<img src="https://img.shields.io/badge/Portfolio-00D9FF?style=for-the-badge&logo=googlechrome&logoColor=black"/>
-</a>
-
-<a href="https://github.com/T-U-S-H-A-R">
-<img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white"/>
-</a>
+[![Portfolio](https://img.shields.io/badge/Portfolio-Explore_My_Work-00B8D9?style=for-the-badge)](https://frabjous-puppy-990ad9.netlify.app/)
 
 </div>
 
@@ -87,8 +98,6 @@ Hello! I'm **Tushar Srivastava**, a Computer Science Engineering student special
 
 <div align="center">
 
-### ⚡ LEARNING • BUILDING • EXPLORING AI
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:00D9FF,100:080B18&height=100&section=footer" width="100%"/>
+*Learning, Building, and Exploring the World of AI.*
 
 </div>
